@@ -108,7 +108,8 @@ function viewPaper(id) {
     <a href="https://scholar.google.com/scholar?q=${encodeURIComponent(p.title)}" target="_blank" rel="noopener">Google Scholar</a>
     <button data-toggle="${id}">${d ? "✓ 已读（点击撤销）" : "标记已读"}</button></div>`;
   if (p.tldr) h += `<div class="card"><b>一句话：</b>${esc(p.tldr)}</div>`;
-  if (p.abstract) h += `<h2>摘要</h2><div class="field abstract">${fmt(p.abstract)}</div>`;
+  if (p.abstract) h += `<h2>原文摘要</h2><div class="field abstract" lang="en">${fmt(p.abstract)}</div>`;
+  if (p.abstract_zh) h += `<h2>中文摘要</h2><p class="meta">${esc(p.translation_source)} · 专业术语请结合原文核对</p><div class="field abstract abstract-zh" lang="zh-CN">${fmt(p.abstract_zh)}</div>`;
   h += `<h2>解读</h2>`;
   h += '<p class="meta">图表裁自论文原文，图注附于下方。分类由图注关键词辅助匹配。</p>';
   for (const [k, name] of SECTIONS) {
@@ -124,7 +125,7 @@ function viewPaper(id) {
 
 function hits(q) {
   q = q.trim().toLowerCase();
-  return q ? Object.values(PAPERS).filter(p => [p.title, p.venue, p.authors, p.tldr, p.abstract].join(" ").toLowerCase().includes(q)).map(p => item(p, true)).join("") : "";
+  return q ? Object.values(PAPERS).filter(p => [p.title, p.venue, p.authors, p.tldr, p.abstract, p.abstract_zh].join(" ").toLowerCase().includes(q)).map(p => item(p, true)).join("") : "";
 }
 function viewSearch(q) {
   try { q = decodeURIComponent(q || ""); } catch { q = ""; }
@@ -194,9 +195,9 @@ importInput.onchange = async () => {
   }
 };
 
-Promise.all([fetch("data/papers.json").then(r => r.json()), fetch("data/schedule.json").then(r => r.json()), fetch("data/figures.json").then(r => { if (!r.ok) throw Error('图表数据加载失败'); return r.json(); })]).then(([ps, s, figures]) => {
+Promise.all([fetch("data/papers.json").then(r => r.json()), fetch("data/schedule.json").then(r => r.json()), fetch("data/figures.json").then(r => { if (!r.ok) throw Error('图表数据加载失败'); return r.json(); }), fetch("data/abstracts.json").then(r => { if (!r.ok) throw Error('摘要翻译加载失败'); return r.json(); })]).then(([ps, s, figures, abstracts]) => {
   FIGURES = figures;
-  for (const p of ps) PAPERS[p.id] = p; SCHED = s;
+  for (const p of ps) PAPERS[p.id] = { ...p, ...abstracts[p.id] }; SCHED = s;
   exportButton.disabled = importInput.disabled = false;
   if (document.readyState === "complete") route(); else addEventListener("load", route);
 }).catch(err => { $app.innerHTML = `<p>数据加载失败：${esc(err)}</p>`; });

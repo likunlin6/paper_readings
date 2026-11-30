@@ -38,3 +38,4 @@ details summary { cursor:pointer; color:var(--acc); }
 .paper-figure { margin:16px 0 28px; padding:12px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
 .paper-figure img { display:block; width:100%; height:auto; background:white; }
 .paper-figure figcaption { overflow-wrap:anywhere; margin-top:10px; font-size:14px; color:var(--muted); }
+.abstract-zh { border-left:3px solid var(--acc); padding:4px 16px; background:var(--card); font-size:16px; }
