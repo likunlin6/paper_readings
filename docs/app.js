@@ -110,7 +110,7 @@ function viewPaper(id) {
   if (p.tldr) h += `<div class="card"><b>一句话：</b>${esc(p.tldr)}</div>`;
   if (p.abstract) h += `<h2>摘要</h2><div class="field abstract">${fmt(p.abstract)}</div>`;
   h += `<h2>解读</h2>`;
-  h += '<p class="meta">原图按图注关键词自动归类，展示完整图页以保留标注与上下文，分类尚未经逐篇人工核对。</p>';
+  h += '<p class="meta">图表裁自论文原文，图注附于下方。分类由图注关键词辅助匹配。</p>';
   for (const [k, name] of SECTIONS) {
     if (p[k] || ['motivation', 'method', 'results'].includes(k)) {
       h += `<h3>${name}</h3>${p[k] ? `<div class="field">${fmt(p[k])}</div>` : ''}`;
