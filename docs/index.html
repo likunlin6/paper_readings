@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>论文阅读计划</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#/">论文阅读计划</a>
+  <nav>
+    <a href="#/">今天</a>
+    <a href="#/plan/acl">ACL 2027</a>
+    <a href="#/plan/icml">ICML 2027</a>
+    <a href="#/search">搜索</a>
+  </nav>
+</header>
+<main id="app"><p class="muted">加载中…</p></main>
+<footer class="muted">
+  <p>阅读进度保存在当前浏览器。换设备时可导出并导入。</p>
+  <div class="btns"><button id="export-progress" disabled>导出进度</button></div>
+  <label for="import-progress">导入进度</label>
+  <input id="import-progress" type="file" accept=".json,application/json" disabled>
+  <p id="progress-message" role="status"></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
