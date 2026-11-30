@@ -392,8 +392,8 @@
   }
  },
  "icml": {
-  "name": "ICML 2027 · 智能体安全对齐",
-  "theme": "LLM（多）智能体安全对齐：对抗共演化 RL、on-policy 自蒸馏、guardrail",
+  "name": "ICML 2027 · 多智能体安全对齐",
+  "theme": "LLM 多智能体安全对齐：对抗共演化 RL、on-policy 自蒸馏、guardrail",
   "deadline": "2027-01-22",
   "deadline_label": "全文投稿截止（AoE）",
   "abstract_deadline": "2027-01-14",
