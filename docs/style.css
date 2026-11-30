@@ -35,3 +35,6 @@ details summary { cursor:pointer; color:var(--acc); }
 .date-picker input { font:inherit; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:8px; padding:5px 8px; }
 .phase { font-weight:600; margin:10px 0 0; }
 .meta { font-size:14px; }
+.paper-figure { margin:16px 0 28px; padding:12px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+.paper-figure img { display:block; width:100%; height:auto; background:white; }
+.paper-figure figcaption { overflow-wrap:anywhere; margin-top:10px; font-size:14px; color:var(--muted); }

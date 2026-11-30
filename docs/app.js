@@ -1,7 +1,7 @@
 "use strict";
 const $app = document.getElementById("app");
 const KEY = "paper-readings-done-v1";
-let PAPERS = {}, SCHED = {};
+let PAPERS = {}, SCHED = {}, FIGURES = {};
 
 function done() {
   try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }
@@ -89,6 +89,14 @@ function viewPlan(k) {
 }
 
 const SECTIONS = [["motivation", "动机"], ["method", "方法"], ["implementation", "实现"], ["results", "实验结果"], ["future", "局限与未来展望"]];
+function figureSection(p, kind) {
+  const figures = FIGURES[p.id]?.[kind] || [];
+  if (!figures.length) return '<p class="meta">尚未自动定位对应图，可通过 PDF 查看原文。</p>';
+  return figures.map(f => `<figure class="paper-figure">
+    <a href="${esc(f.src)}" target="_blank" rel="noopener"><img src="${esc(f.src)}" loading="lazy" alt="${esc(f.caption)}"></a>
+    <figcaption>${esc(f.caption)}<br><a href="${esc(p.pdf)}#page=${f.page}" target="_blank" rel="noopener">论文原文第 ${f.page} 页</a> · 点击图片放大</figcaption>
+  </figure>`).join('');
+}
 function viewPaper(id) {
   const p = PAPERS[id]; if (!p) return "<p>未找到。</p>";
   const d = done()[id];
@@ -102,7 +110,14 @@ function viewPaper(id) {
   if (p.tldr) h += `<div class="card"><b>一句话：</b>${esc(p.tldr)}</div>`;
   if (p.abstract) h += `<h2>摘要</h2><div class="field abstract">${fmt(p.abstract)}</div>`;
   h += `<h2>解读</h2>`;
-  for (const [k, name] of SECTIONS) if (p[k]) h += `<h3>${name}</h3><div class="field">${fmt(p[k])}</div>`;
+  h += '<p class="meta">原图按图注关键词自动归类，展示完整图页以保留标注与上下文，分类尚未经逐篇人工核对。</p>';
+  for (const [k, name] of SECTIONS) {
+    if (p[k] || ['motivation', 'method', 'results'].includes(k)) {
+      h += `<h3>${name}</h3>${p[k] ? `<div class="field">${fmt(p[k])}</div>` : ''}`;
+      if (['motivation', 'method', 'results'].includes(k)) h += figureSection(p, k);
+    }
+  }
+  if (FIGURES[p.id]?.other?.length) h += `<details><summary>更多原文图表</summary>${figureSection(p, 'other')}</details>`;
   if (!p.motivation) h += `<p class="muted">解读尚未生成。</p>`;
   return h;
 }
@@ -179,7 +194,8 @@ importInput.onchange = async () => {
   }
 };
 
-Promise.all([fetch("data/papers.json").then(r => r.json()), fetch("data/schedule.json").then(r => r.json())]).then(([ps, s]) => {
+Promise.all([fetch("data/papers.json").then(r => r.json()), fetch("data/schedule.json").then(r => r.json()), fetch("data/figures.json").then(r => { if (!r.ok) throw Error('图表数据加载失败'); return r.json(); })]).then(([ps, s, figures]) => {
+  FIGURES = figures;
   for (const p of ps) PAPERS[p.id] = p; SCHED = s;
   exportButton.disabled = importInput.disabled = false;
   if (document.readyState === "complete") route(); else addEventListener("load", route);
