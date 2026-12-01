@@ -39,3 +39,10 @@ details summary { cursor:pointer; color:var(--acc); }
 .paper-figure img { display:block; width:100%; height:auto; background:white; }
 .paper-figure figcaption { overflow-wrap:anywhere; margin-top:10px; font-size:14px; color:var(--muted); }
 .abstract-zh { border-left:3px solid var(--acc); padding:4px 16px; background:var(--card); font-size:16px; }
+.abstract { overflow-wrap:anywhere; }
+.formula-notes { margin:16px 0; padding:16px; border:1px solid var(--line); border-left:3px solid var(--acc); border-radius:8px; background:var(--card); }
+.formula-notes h4 { margin:0 0 10px; font-size:16px; }
+.formula-notes li { margin:10px 0; }
+.field { overflow-wrap:anywhere; }
+.field .katex-display { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:4px 0; }
+.field p, .field li { overflow-x:auto; }
